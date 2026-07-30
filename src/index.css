@@ -16,3 +16,11 @@ body{
   font-family: "Work Sans", sans-serif;
   font-style: normal;
 }
+
+.active {
+  
+  border:1px solid #23BE0A;
+  border-radius: 10px;
+  padding: 6px 12px;
+
+}

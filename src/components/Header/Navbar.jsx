@@ -5,7 +5,7 @@ const Navbar = () => {
     const link=<>
     <NavLink to={"/"}>Home</NavLink>
     <NavLink to={"/listedbooks"}>Listed Books</NavLink>
-    <NavLink>Pages to Read</NavLink>
+    <NavLink to={"/readpages"}>Pages to Read</NavLink>
     
     </>
   return (
@@ -15,7 +15,7 @@ const Navbar = () => {
         <div>
             <h1 className="font-bold text-3xl">Book Vibe</h1>
             </div>
-        <div className="flex items-center gap-4  text-xl">
+        <div className="flex items-center gap-8  text-xl text-gray-600">
             {link}
 
         </div>

@@ -3,6 +3,8 @@ import Root from "../Pages/Root";
 import Home from "../Pages/Home";
 import BookDetails from "../components/BookDetails";
 import ListedBooks from "../Pages/ListedBooks";
+import ReadPages from "../Pages/ReadPages";
+import WishList from "../components/WishList";
 
 
 
@@ -20,7 +22,14 @@ import ListedBooks from "../Pages/ListedBooks";
         },
         {
           path:"listedbooks",
-          Component:ListedBooks
+          Component:ListedBooks,
+          loader:()=>fetch("booksData.json")
+        },
+        
+        {
+          path:"readpages",
+          Component:ReadPages,
+          loader:()=>fetch("booksData.json")
         },
         {
           path:"/details/:id",

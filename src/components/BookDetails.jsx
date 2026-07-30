@@ -1,5 +1,4 @@
-import React from "react";
-import { BsListNested } from "react-icons/bs";
+
 import { useLoaderData, useParams } from "react-router";
 
 const BookDetails = () => {
@@ -16,15 +15,17 @@ const BookDetails = () => {
     review,
     totalPages,
     rating,
-    category,
     tags,
     publisher,
     yearOfPublishing,
   } = book;
 
-  const storeData = localStorage.getItem("readList");
 
+
+  const storeData = localStorage.getItem("readList");
   const listedBook = storeData ? JSON.parse(storeData) : [];
+  const storeWishlist=localStorage.getItem("wishlist");
+  const wistListData=storeWishlist? JSON.parse(storeWishlist):[];
 
   const handleStoreList = (id) => {
     if (listedBook.includes(id)) {
@@ -37,6 +38,23 @@ const BookDetails = () => {
       alert("you have successfully added");
     }
   };
+
+  // wishlist function
+
+  const handleWishlist=(id)=>{
+
+    if(wistListData.includes(id)){
+      return alert(" ai id ta add kora ase");
+
+    }else{
+      wistListData.push(id);
+      localStorage.setItem("wishlist", JSON.stringify(wistListData));
+
+      alert("you have successfully added");
+
+    }
+
+  }
 
   return (
     <div className="flex justify-between gap-12 mb-6 ">
@@ -95,7 +113,7 @@ const BookDetails = () => {
           <button onClick={() => handleStoreList(bookId)} className="btn text-white bg-[#23BE0A]">
             Mark as Read
           </button>
-          <button className="btn text-white bg-[#23BE0A]">Add to Wishilist</button>
+          <button onClick={()=>handleWishlist(bookId)} className="btn text-white bg-[#23BE0A]">Add to Wishilist</button>
         </div>
       </div>
     </div>

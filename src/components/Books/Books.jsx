@@ -1,20 +1,12 @@
-import React, { Suspense, useEffect, useState } from 'react';
+import  { Suspense } from 'react';
 import Book from './Book';
 
 const Books = ({data}) => {
 
-    const [books, setBooks]=useState([]);
-
-    // useEffect(()=>{
-
-    //     fetch("booksData.json")
-    //     .then((res)=>res.json())
-    //     .then((data)=>setBooks(data))
-    // },[])
+console.log("Books data:", data);
+console.log("Is Array:", Array.isArray(data));
 
 
-
-// const bookPromise=fetch("booksData.json").then((res)=>res.json())
 
     return (
         <div>
